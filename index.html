@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChassisPart Finder</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101820;
+  color: white;
+  text-align: center;
+}
+header {
+  background: #172b3a;
+  padding: 25px 12px;
+}
+h1 { color: #ffb000; }
+main { padding: 25px 15px; }
+input {
+  width: 85%;
+  padding: 14px;
+  margin: 8px;
+  border-radius: 8px;
+  border: 0;
+}
+button {
+  padding: 14px 22px;
+  background: #ffb000;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+}
+.card {
+  background: #203443;
+  padding: 20px;
+  margin: 20px 5px;
+  border-radius: 12px;
+}
+footer { padding: 20px; color: #aaa; }
+</style>
+</head>
+<body>
+<header>
+<h1>ChassisPart Finder</h1>
+<p>Find automotive spare parts worldwide</p>
+</header>
+
+<main>
+<div class="card">
+<h2>Find Your Spare Parts</h2>
+<p>Search using your vehicle chassis number</p>
+<input id="chassis" placeholder="Enter chassis number">
+<br>
+<button onclick="searchParts()">Search Parts</button>
+<p id="result"></p>
+</div>
+
+<div class="card">
+<h2>Global Spare Parts Marketplace</h2>
+<p>Discover spare parts from independent sellers around the world.</p>
+<p>Buy. Sell. Connect.</p>
+</div>
+
+<div class="card">
+<h2>Are you a spare parts seller?</h2>
+<p>Join our marketplace and reach customers worldwide.</p>
+<button onclick="alert('Seller registration coming soon!')">
+Become a Seller
+</button>
+</div>
+</main>
+
+<footer>
+ChassisPart Finder © 2026
+</footer>
+
+<script>
+function searchParts() {
+  const number = document.getElementById("chassis").value.trim();
+  const result = document.getElementById("result");
+
+  if (!number) {
+    result.innerText = "Please enter your chassis number.";
+  } else {
+    result.innerText =
+      "Search received: " + number +
+      ". Live parts database is coming soon.";
+  }
+}
+</script>
+</body>
+</html>
