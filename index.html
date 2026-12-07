@@ -1,94 +1,153 @@
+<!DOCT
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ChassisPart Finder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChassisPart Finder Marketplace</title>
 <style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #101820;
-  color: white;
-  text-align: center;
-}
-header {
-  background: #172b3a;
-  padding: 25px 12px;
-}
-h1 { color: #ffb000; }
-main { padding: 25px 15px; }
-input {
-  width: 85%;
-  padding: 14px;
-  margin: 8px;
-  border-radius: 8px;
-  border: 0;
-}
-button {
-  padding: 14px 22px;
-  background: #ffb000;
-  border: 0;
-  border-radius: 8px;
-  font-weight: bold;
-}
-.card {
-  background: #203443;
-  padding: 20px;
-  margin: 20px 5px;
-  border-radius: 12px;
-}
-footer { padding: 20px; color: #aaa; }
+*{box-sizing:border-box}
+body{margin:0;background:#101820;color:white;font-family:Arial,sans-serif}
+header{background:#192d40;padding:22px 16px;text-align:center}
+header h1{color:#ffb000;margin:5px}
+header p{color:#ddd}
+main{padding:16px;max-width:1000px;margin:auto}
+h2{color:#ffb000}
+.search{width:100%;padding:15px;border:0;border-radius:9px;font-size:16px;margin:10px 0}
+select{padding:13px;border-radius:8px;width:100%;margin-bottom:15px}
+.cart{background:#ffb000;color:#111;padding:14px;border:0;border-radius:8px;font-weight:bold;width:100%;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+.card{background:#203548;border-radius:12px;overflow:hidden;padding-bottom:13px}
+.card img{width:100%;height:125px;object-fit:cover;background:#34495e}
+.card h3{font-size:15px;margin:10px}
+.card p{font-size:13px;margin:8px 10px;color:#ddd}
+.price{color:#ffb000;font-weight:bold;font-size:17px!important}
+.card button{margin:5px 10px;width:calc(100% - 20px);padding:11px;background:#ffb000;border:0;border-radius:7px;font-weight:bold}
+section{margin:25px 0}
+#cartItems{background:#203548;padding:15px;border-radius:10px}
+.cartrow{border-bottom:1px solid #526273;padding:10px 0}
+.smallbtn{background:#ffb000;border:0;padding:6px;border-radius:5px}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 <body>
+
 <header>
 <h1>ChassisPart Finder</h1>
-<p>Find automotive spare parts worldwide</p>
+<p>Global Automotive Spare Parts Marketplace</p>
+<p>Find it. Buy it. Drive it.</p>
 </header>
 
 <main>
-<div class="card">
-<h2>Find Your Spare Parts</h2>
-<p>Search using your vehicle chassis number</p>
-<input id="chassis" placeholder="Enter chassis number">
-<br>
-<button onclick="searchParts()">Search Parts</button>
-<p id="result"></p>
-</div>
+<section>
+<h2>Find Spare Parts</h2>
+<input class="search" id="search" placeholder="Search brake pads, filters, belts..." oninput="render()">
+<select id="category" onchange="render()">
+<option value="All">All Categories</option>
+<option value="Brakes">Brakes</option>
+<option value="Engine">Engine Parts</option>
+<option value="Filters">Filters</option>
+<option value="Suspension">Suspension</option>
+<option value="Electrical">Electrical</option>
+</select>
+</section>
 
-<div class="card">
-<h2>Global Spare Parts Marketplace</h2>
-<p>Discover spare parts from independent sellers around the world.</p>
-<p>Buy. Sell. Connect.</p>
-</div>
+<section>
+<h2>Marketplace Products</h2>
+<p id="count"></p>
+<div class="grid" id="products"></div>
+</section>
 
-<div class="card">
+<section>
+<h2>🛒 Shopping Cart (<span id="cartCount">0</span>)</h2>
+<div id="cartItems">Your cart is empty.</div>
+<h3 id="total">Total: KSh 0</h3>
+<button class="cart" onclick="checkout()">Continue to Checkout</button>
+<p id="message"></p>
+</section>
+
+<section>
 <h2>Are you a spare parts seller?</h2>
-<p>Join our marketplace and reach customers worldwide.</p>
-<button onclick="alert('Seller registration coming soon!')">
-Become a Seller
-</button>
-</div>
+<p>Reach customers around the world through ChassisPart Finder.</p>
+<p>Platform commission: 12% per completed sale.</p>
+<button class="cart" onclick="alert('Seller registration will be connected to our database in the next version.')">Become a Seller</button>
+</section>
 </main>
 
 <footer>
 ChassisPart Finder © 2026
+<p>Global Automotive Marketplace</p>
 </footer>
 
 <script>
-function searchParts() {
-  const number = document.getElementById("chassis").value.trim();
-  const result = document.getElementById("result");
+const products = [
+{id:1,name:"Front Brake Pads",category:"Brakes",price:3500,seller:"Demo Auto Spares",country:"Kenya",image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600"},
+{id:2,name:"Engine Air Filter",category:"Filters",price:1200,seller:"Demo Parts Store",country:"Kenya",image:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600"},
+{id:3,name:"Oil Filter",category:"Filters",price:850,seller:"Global Motor Parts",country:"Kenya",image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600"},
+{id:4,name:"Shock Absorber",category:"Suspension",price:6500,seller:"Demo Auto Spares",country:"Kenya",image:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600"},
+{id:5,name:"Alternator",category:"Electrical",price:9500,seller:"Global Motor Parts",country:"Kenya",image:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=600"},
+{id:6,name:"Engine Mounting",category:"Engine",price:2800,seller:"Demo Parts Store",country:"Kenya",image:"https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=600"}
+];
 
-  if (!number) {
-    result.innerText = "Please enter your chassis number.";
-  } else {
-    result.innerText =
-      "Search received: " + number +
-      ". Live parts database is coming soon.";
-  }
+let cart=[];
+
+function render(){
+const query=document.getElementById("search").value.toLowerCase();
+const category=document.getElementById("category").value;
+const filtered=products.filter(p=>
+p.name.toLowerCase().includes(query) &&
+(category==="All" || p.category===category)
+);
+document.getElementById("count").textContent=filtered.length+" products found";
+document.getElementById("products").innerHTML=filtered.map(p=>`
+<div class="card">
+<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'">
+<h3>${p.name}</h3>
+<p>${p.category}</p>
+<p class="price">KSh ${p.price.toLocaleString()}</p>
+<p>Seller: ${p.seller}</p>
+<p>Location: ${p.country}</p>
+<button onclick="addToCart(${p.id})">Add to Cart</button>
+</div>`).join("") || "<p>No matching products found.</p>";
 }
+
+function addToCart(id){
+const item=cart.find(x=>x.id===id);
+if(item){item.quantity++}
+else{cart.push({...products.find(p=>p.id===id),quantity:1})}
+renderCart();
+}
+
+function renderCart(){
+const count=cart.reduce((sum,p)=>sum+p.quantity,0);
+const total=cart.reduce((sum,p)=>sum+p.price*p.quantity,0);
+document.getElementById("cartCount").textContent=count;
+document.getElementById("total").textContent="Total: KSh "+total.toLocaleString();
+document.getElementById("cartItems").innerHTML=cart.length?
+cart.map(p=>`
+<div class="cartrow">
+<strong>${p.name}</strong><br>
+KSh ${p.price.toLocaleString()} × ${p.quantity}
+<button class="smallbtn" onclick="removeItem(${p.id})">Remove</button>
+</div>`).join(""):"Your cart is empty.";
+}
+
+function removeItem(id){
+cart=cart.filter(p=>p.id!==id);
+renderCart();
+}
+
+function checkout(){
+if(!cart.length){
+document.getElementById("message").textContent="Please add products to your cart first.";
+return;
+}
+document.getElementById("message").textContent="Your demo cart is ready. Real checkout and payment will be added after database setup.";
+}
+
+render();
+renderCart();
 </script>
 </body>
 </html>
+
