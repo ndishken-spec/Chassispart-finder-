@@ -1,60 +1,299 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BEORVANTA | Global Auto Parts Marketplace</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123B4A">
+<meta name="description" content="BEORVANTA — a global automotive spare-parts marketplace concept">
+<link rel="manifest" href="manifest.json">
+<title>BEORVANTA | ChassisPart Finder</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f6fa;color:#17243a}
-header{background:#101d32;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:900;letter-spacing:2px;color:#d5ad62}
-.logo span{display:block;font-size:10px;letter-spacing:4px;color:white}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:14px}
-.hero{background:linear-gradient(120deg,#101d32,#24476b);color:white;padding:65px 7%;text-align:center}
-.hero h1{font-size:38px;margin-bottom:15px}
-.hero p{color:#d5dce7;margin-bottom:25px;line-height:1.6}
-.search{max-width:650px;margin:auto;display:flex;background:white;border-radius:8px;overflow:hidden}
-.search input{flex:1;min-width:0;padding:16px;border:0;outline:0;font-size:15px}
-.search button{background:#d5ad62;color:#101d32;border:0;padding:15px 22px;font-weight:bold}
-section{padding:40px 6%}
-.heading{margin-bottom:25px}
-.heading h2{font-size:25px;color:#14243b}
-.heading p{color:#718096;margin-top:7px}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
-.category{background:white;padding:20px 10px;text-align:center;border-radius:10px;cursor:pointer;border:1px solid #e5e9f0}
-.category:hover{border-color:#c39b52}
-.category strong{display:block;margin-top:9px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
-.product{background:white;border-radius:12px;overflow:hidden;border:1px solid #e6eaf0}
-.product-image{height:145px;background:#e9edf3;display:flex;align-items:center;justify-content:center;font-size:48px}
-.product-info{padding:17px}
-.product-info h3{font-size:16px;margin-bottom:8px}
-.product-info p{color:#718096;font-size:13px;margin-bottom:10px}
-.price{font-size:19px;font-weight:bold;color:#183c60;margin:12px 0}
-.add{background:#142b47;color:white;border:0;border-radius:6px;padding:11px;width:100%;font-weight:bold;cursor:pointer}
-.add:hover{background:#c39b52;color:#101d32}
-.seller{background:#e9eef5;border-radius:12px;padding:35px;text-align:center}
-.seller h2{margin-bottom:12px}
-.seller p{color:#58677c;line-height:1.7;margin-bottom:18px}
-.action{display:inline-block;background:#c39b52;color:#14243b;padding:13px 24px;text-decoration:none;border-radius:6px;font-weight:bold;border:0;cursor:pointer}
-.cart{position:fixed;right:15px;bottom:20px;background:#c39b52;color:#14243b;padding:15px 20px;border-radius:30px;font-weight:bold;border:0;box-shadow:0 3px 15px #0003;cursor:pointer;z-index:5}
-footer{background:#101d32;color:white;padding:35px 6%;text-align:center;line-height:2}
-footer p{color:#bdc8d7;font-size:13px}
-#cartPanel{display:none;position:fixed;inset:0;background:#0008;z-index:10;justify-content:center;align-items:center;padding:15px}
-.cart-box{background:white;width:100%;max-width:450px;max-height:85vh;overflow:auto;padding:25px;border-radius:12px}
-.cart-box h2{margin-bottom:20px}
-.cart-item{padding:12px 0;border-bottom:1px solid #ddd;display:flex;justify-content:space-between;gap:10px}
-.close{float:right;background:#eee;border:0;padding:8px 12px;border-radius:5px}
-.empty{text-align:center;color:#718096;padding:20px}
-@media(max-width:600px){
-.hero h1{font-size:29px}
-header{justify-content:center;text-align:center}
-nav{justify-content:center}
-section{padding:30px 5%}
+:root{
+--deep-teal:#123B4A;
+--turquoise:#12B8A6;
+--soft-white:#F5F8FA;
+--white:#FFFFFF;
+--ink:#18313A;
+--muted:#6B7D84;
+--line:#DCE7E9;
+--green:#16845b;
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--soft-white);
+color:var(--ink);
+font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+}
+
+header{
+background:linear-gradient(135deg,#123B4A,#176B70);
+color:#fff;
+padding:18px 16px 23px;
+}
+
+.wrap{max-width:920px;margin:auto}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+}
+
+.brand{
+font-size:12px;
+font-weight:800;
+letter-spacing:1.1px;
+}
+
+.cartbtn{
+background:var(--turquoise);
+color:var(--deep-teal);
+border-radius:99px;
+padding:9px 12px;
+}
+
+h1{font-size:26px;margin:15px 0 5px}
+
+header p{
+color:#E0F4F2;
+font-size:14px;
+margin:0;
+line-height:1.5;
+}
+
+nav{
+display:flex;
+gap:8px;
+overflow:auto;
+background:var(--white);
+padding:11px 14px;
+border-bottom:1px solid var(--line);
+position:sticky;
+top:0;
+z-index:3;
+}
+
+nav button{
+white-space:nowrap;
+background:#E7F1F2;
+color:var(--deep-teal);
+padding:9px 12px;
+font-size:13px;
+}
+
+nav button.active{
+background:var(--turquoise);
+color:var(--deep-teal);
+}
+
+main{
+max-width:920px;
+margin:16px auto 40px;
+padding:0 14px;
+}
+
+.panel{
+background:var(--white);
+border:1px solid var(--line);
+border-radius:15px;
+padding:16px;
+margin-bottom:14px;
+box-shadow:0 5px 18px #123B4A0D;
+}
+
+h2{
+font-size:18px;
+margin:0 0 8px;
+color:var(--deep-teal);
+}
+
+.hint,.muted{
+color:var(--muted);
+font-size:13px;
+line-height:1.5;
+}
+
+.hint{margin:0 0 12px}
+
+label{
+display:block;
+font-size:13px;
+font-weight:700;
+margin:11px 0 6px;
+color:var(--deep-teal);
+}
+
+input,select{
+width:100%;
+padding:12px;
+border:1px solid #C8DADB;
+border-radius:9px;
+font-size:15px;
+background:var(--white);
+color:var(--ink);
+}
+
+input:focus,select:focus{
+outline:2px solid var(--turquoise);
+border-color:var(--turquoise);
+}
+
+button{
+border:0;
+border-radius:9px;
+padding:11px 14px;
+font-size:14px;
+font-weight:700;
+cursor:pointer;
+}
+
+.primary{
+background:var(--turquoise);
+color:var(--deep-teal);
+}
+
+.soft{
+background:#E7F1F2;
+color:var(--deep-teal);
+}
+
+.full{
+width:100%;
+margin-top:12px;
+}
+
+.grid2{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.tag{
+display:inline-block;
+background:#DDF5F1;
+color:#075E56;
+border-radius:30px;
+padding:4px 8px;
+font-size:11px;
+font-weight:800;
+}
+
+.warn{
+background:#FFF5E8;
+color:#805713;
+padding:10px;
+border-radius:9px;
+font-size:12px;
+line-height:1.5;
+margin-top:10px;
+}
+
+.good{
+background:#E3F5F0;
+color:#176B49;
+padding:10px;
+border-radius:9px;
+font-size:12px;
+line-height:1.5;
+margin-top:10px;
+}
+
+.hidden{display:none!important}
+
+.vehicle{
+background:#EAF4F3;
+border-radius:10px;
+padding:12px;
+margin-top:12px;
+}
+
+.vehicle h3{margin:8px 0;color:var(--deep-teal)}
+
+.card{
+border:1px solid var(--line);
+border-radius:12px;
+padding:12px;
+margin-top:10px;
+display:grid;
+grid-template-columns:68px 1fr;
+gap:12px;
+background:var(--white);
+}
+
+.pic{
+height:68px;
+background:linear-gradient(135deg,#DDF5F1,#F5F8FA);
+border-radius:10px;
+display:grid;
+place-items:center;
+font-size:27px;
+}
+
+.name{
+font-weight:800;
+font-size:15px;
+margin:5px 0;
+color:var(--deep-teal);
+}
+
+.seller{
+font-size:12px;
+color:var(--muted);
+line-height:1.5;
+}
+
+.price{
+font-weight:800;
+color:var(--deep-teal);
+margin-top:4px;
+}
+
+.actions{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+margin-top:8px;
+}
+
+.actions button{
+font-size:12px;
+padding:8px 10px;
+}
+
+.empty{
+text-align:center;
+color:var(--muted);
+padding:20px;
+font-size:13px;
+}
+
+.line{
+display:flex;
+justify-content:space-between;
+gap:10px;
+border-bottom:1px solid var(--line);
+padding:10px 0;
+font-size:13px;
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+font-size:12px;
+padding:0 18px 25px;
+}
+
+@media(max-width:520px){
+h1{font-size:23px}
+.grid2{grid-template-columns:1fr}
+.card{grid-template-columns:58px 1fr}
+.pic{height:58px}
 }
 </style>
 </head>
@@ -62,177 +301,489 @@ section{padding:30px 5%}
 <body>
 
 <header>
-<div class="logo">BEORVANTA<span>GLOBAL MARKETPLACE</span></div>
-<nav>
-<a href="#home">Home</a>
-<a href="#categories">Categories</a>
-<a href="#products">Products</a>
-<a href="#sellers">Become a Seller</a>
-<a href="#contact">Contact</a>
-</nav>
+<div class="wrap">
+<div class="top">
+<div class="brand">BEORVANTA · GLOBAL AUTOMOTIVE MARKETPLACE</div>
+<button class="cartbtn" onclick="page('cart')">🛒 Cart <span id="count">0</span></button>
+</div>
+<h1>BEORVANTA</h1>
+<p>ChassisPart Finder · Identify vehicles and discover automotive spare parts from independent sellers worldwide.</p>
+</div>
 </header>
 
-<div class="hero" id="home">
-<h1>Find the Right Part. Every Time.</h1>
-<p>Your global marketplace for automotive spare parts.<br>Search, discover and connect with sellers.</p>
-<div class="search">
-<input id="searchInput" placeholder="Search parts, brands or part numbers...">
-<button onclick="searchProducts()">SEARCH</button>
+<nav>
+<button id="n-home" class="active" onclick="page('home')">Vehicle & parts</button>
+<button id="n-market" onclick="page('market')">Marketplace</button>
+<button id="n-sell" onclick="page('sell')">Seller demo</button>
+<button id="n-cart" onclick="page('cart')">Cart / orders</button>
+</nav>
+
+<main>
+
+<section id="p-home">
+
+<div class="panel">
+<h2>1. Identify your vehicle</h2>
+<p class="hint">Select a manufacturer and enter a chassis/frame number or VIN. The records below are test examples, not a live global decoder.</p>
+
+<label for="make">Vehicle manufacturer</label>
+<select id="make">
+<option value="">Choose manufacturer</option>
+<option>Toyota</option>
+<option>Nissan</option>
+<option>Mazda</option>
+<option>Subaru</option>
+<option>Honda</option>
+<option>BMW</option>
+<option>Mercedes-Benz</option>
+<option>Volkswagen</option>
+<option>Ford</option>
+<option>Hyundai</option>
+<option>Kia</option>
+<option>Mitsubishi</option>
+<option>Isuzu</option>
+<option>Land Rover</option>
+<option>Volvo</option>
+<option>Other / not listed</option>
+</select>
+
+<label for="chassis">Chassis / frame number / VIN</label>
+<input id="chassis" placeholder="Enter the full number as printed on vehicle documents">
+
+<div class="grid2">
+<div>
+<label for="region">Market / region (optional)</label>
+<select id="region">
+<option value="">Not sure</option>
+<option>Japan</option>
+<option>Kenya / East Africa</option>
+<option>Europe</option>
+<option>North America</option>
+<option>Middle East</option>
+<option>Other</option>
+</select>
+</div>
+<div>
+<label for="model">Model (optional)</label>
+<input id="model" placeholder="e.g. Corolla, Civic, 3 Series">
 </div>
 </div>
 
-<section id="categories">
-<div class="heading">
-<h2>Explore Categories</h2>
-<p>Discover automotive products across different categories.</p>
+<button class="primary full" onclick="identify()">Identify vehicle</button>
+<div id="vehicleBox"></div>
+
+<div class="warn">Live decoding is not connected. Different manufacturers and markets use different identifiers and catalogues. Always verify the full vehicle variant before ordering.</div>
 </div>
-<div class="categories">
-<div class="category" onclick="filterCategory('Brakes')">🛞<strong>Brake Parts</strong></div>
-<div class="category" onclick="filterCategory('Engine')">⚙️<strong>Engine Parts</strong></div>
-<div class="category" onclick="filterCategory('Suspension')">🔩<strong>Suspension</strong></div>
-<div class="category" onclick="filterCategory('Filters')">🧰<strong>Filters</strong></div>
-<div class="category" onclick="filterCategory('Electrical')">🔋<strong>Electrical</strong></div>
-<div class="category" onclick="showAll()">🚘<strong>All Parts</strong></div>
+
+<div class="panel">
+<h2>2. Search spare parts</h2>
+<p class="hint">Search listings by part name, OEM/reference number, category or seller.</p>
+
+<label for="q">Search</label>
+<input id="q" placeholder="e.g. brake pads, 04465..., oil filter" oninput="renderParts()">
+
+<div class="grid2">
+<div>
+<label for="cat">Category</label>
+<select id="cat" onchange="renderParts()">
+<option value="">All categories</option>
+<option>Braking</option>
+<option>Engine</option>
+<option>Suspension</option>
+<option>Electrical</option>
+<option>Filters</option>
+<option>Body</option>
+</select>
+</div>
+<div>
+<label for="sort">Sort listings</label>
+<select id="sort" onchange="renderParts()">
+<option value="reco">Recommended</option>
+<option value="low">Price: low to high</option>
+<option value="high">Price: high to low</option>
+</select>
+</div>
+</div>
+
+<div id="parts">
+<div class="empty">Identify one of the sample vehicles to see matching demo listings, or browse the marketplace.</div>
+</div>
+</div>
+
+</section>
+
+<section id="p-market" class="hidden">
+<div class="panel">
+<h2>Global marketplace</h2>
+<p class="hint">Browse demo products from different sample shops. Prices are illustrative KSh values, not live seller offers.</p>
+<div id="market"></div>
 </div>
 </section>
 
-<section id="products">
-<div class="heading">
-<h2>Marketplace Products</h2>
-<p>Explore available products and discover what you need.</p>
+<section id="p-sell" class="hidden">
+
+<div class="panel">
+<h2>Seller dashboard — demo</h2>
+<p class="hint">Shops will eventually create accounts, verify their business and manage stock. This form adds a local sample listing only.</p>
+
+<label>Shop / seller name</label>
+<input id="shop" placeholder="Your shop name">
+
+<label>Part name</label>
+<input id="part" placeholder="e.g. front brake pad set">
+
+<div class="grid2">
+<div>
+<label>OEM / reference number</label>
+<input id="oem" placeholder="Verified reference">
 </div>
-<div class="products" id="productList"></div>
+<div>
+<label>Category</label>
+<select id="newcat">
+<option>Braking</option>
+<option>Engine</option>
+<option>Suspension</option>
+<option>Electrical</option>
+<option>Filters</option>
+<option>Body</option>
+</select>
+</div>
+</div>
+
+<div class="grid2">
+<div>
+<label>Price (KSh)</label>
+<input id="price" type="number" min="1" placeholder="2500">
+</div>
+<div>
+<label>Quantity in stock</label>
+<input id="qty" type="number" min="0" placeholder="4">
+</div>
+</div>
+
+<label>Compatible make / model / exact variant</label>
+<input id="fit" placeholder="Enter verified fitment information">
+
+<button class="primary full" onclick="addListing()">Add demo listing</button>
+
+<div class="warn">No public seller account or central inventory exists yet. Local demo listings are stored only in this browser on this device.</div>
+</div>
+
+<div class="panel">
+<h2>Seller commission policy — preview</h2>
+<p class="hint">Illustrative marketplace rule. Commission is calculated on the combined product value in each seller's order, not on delivery charges.</p>
+
+<div class="grid2">
+<div>
+<label for="commissionItems">Number of items in this seller's order</label>
+<input id="commissionItems" type="number" min="1" step="1" value="3" oninput="updateCommissionPreview()">
+</div>
+<div>
+<label for="commissionTotal">Total product value (KSh)</label>
+<input id="commissionTotal" type="number" min="0" step="1" value="6000" oninput="updateCommissionPreview()">
+</div>
+</div>
+
+<div id="commissionPreview" class="good" aria-live="polite"></div>
+
+<div class="warn">Standard demo rates: 1–2 items = 9%; 3 or more items = 10% on the full product total. Eligible loyalty pricing may reduce the applicable rate, but never below 8.5%. Buyers see the product price only; commission is deducted from seller proceeds. This is a proposed policy preview, not a live charge or implemented payment rule.</div>
+</div>
+
 </section>
 
-<section id="sellers">
-<div class="seller">
-<h2>Grow Your Business With BEORVANTA</h2>
-<p>Are you an automotive spare-parts seller? Reach more customers and showcase your products through our marketplace.</p>
-<a class="action" href="mailto:info@beorvanta.com?subject=Seller%20Registration%20Enquiry">Become a Seller</a>
+<section id="p-cart" class="hidden">
+<div class="panel">
+<h2>Shopping cart</h2>
+<p class="hint">Review selected items. This demo does not charge money or send an order.</p>
+<div id="cart"></div>
+<button class="primary full" onclick="checkout()">Request order / quotation</button>
+<div id="orderMsg"></div>
 </div>
 </section>
 
-<section>
-<div class="seller">
-<h2>One Marketplace. Global Opportunities.</h2>
-<p>Connecting automotive buyers and spare-parts sellers across markets.</p>
-</div>
-</section>
+</main>
 
-<footer id="contact">
-<div class="logo">BEORVANTA</div>
-<p>GLOBAL AUTOMOTIVE PARTS MARKETPLACE</p>
-<p>Connecting Buyers and Sellers Worldwide</p>
-<p>Contact: info@beorvanta.com</p>
-<p>© 2026 BEORVANTA. All Rights Reserved.</p>
+<footer>
+BEORVANTA · ChassisPart Finder<br>
+Marketplace concept and demo only. No live seller accounts, orders or payments yet. Confirm vehicle compatibility, OEM references, seller identity, stock and delivery before any purchase.
 </footer>
 
-<button class="cart" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
-
-<div id="cartPanel">
-<div class="cart-box">
-<button class="close" onclick="closeCart()">CLOSE ✕</button>
-<h2>Your Shopping Cart</h2>
-<div id="cartItems"></div>
-<h3 id="total" style="margin:20px 0">Total: KSh 0</h3>
-<p style="font-size:12px;color:#718096;margin-bottom:15px">This is a website preview. Real checkout and payments will be connected during backend integration.</p>
-<button class="add" onclick="alert('Checkout will be activated after backend integration.')">PROCEED TO CHECKOUT</button>
-</div>
-</div>
-
 <script>
-const products=[
-{name:"Brake Pads",category:"Brakes",number:"D2090",price:2500,icon:"🛞"},
-{name:"Oil Filter",category:"Filters",number:"OF1001",price:850,icon:"🧰"},
-{name:"Engine Mounting",category:"Engine",number:"EM2040",price:3200,icon:"⚙️"},
-{name:"Shock Absorber",category:"Suspension",number:"SA3001",price:4500,icon:"🔩"},
-{name:"Alternator",category:"Electrical",number:"AL1002",price:8500,icon:"🔋"},
-{name:"Air Filter",category:"Filters",number:"AF2001",price:1200,icon:"🧰"},
-{name:"Spark Plugs",category:"Engine",number:"SP1004",price:1800,icon:"⚙️"},
-{name:"Brake Disc",category:"Brakes",number:"BD2020",price:3800,icon:"🛞"}
+const demoVehicles=[
+{key:"DEMO-NZE141-001",make:"Toyota",model:"Corolla Axio",year:"2008 sample",engine:"1NZ-FE sample",frame:"NZE141"},
+{key:"DEMO-Z12-002",make:"Nissan",model:"Cube Z12",year:"2010 sample",engine:"HR15DE sample",frame:"Z12"},
+{key:"DEMO-BL5-003",make:"Subaru",model:"Legacy BL5",year:"2007 sample",engine:"EJ20 sample",frame:"BL5"},
+{key:"DEMO-BK5-004",make:"Mazda",model:"Axela BK5",year:"2008 sample",engine:"ZY-VE sample",frame:"BK5"},
+{key:"DEMO-GE6-005",make:"Honda",model:"Fit GE6",year:"2009 sample",engine:"L13A sample",frame:"GE6"},
+{key:"DEMO-E90-006",make:"BMW",model:"3 Series E90",year:"2009 sample",engine:"N46 sample",frame:"E90"},
+{key:"DEMO-WV-GOLF-007",make:"Volkswagen",model:"Golf Mk6",year:"2011 sample",engine:"1.6 TDI sample",frame:"MK6"},
+{key:"DEMO-FORD-FOCUS-008",make:"Ford",model:"Focus",year:"2012 sample",engine:"1.6 sample",frame:"Focus"}
 ];
 
-let cart=[];
+let active=null;
 
-function displayProducts(items){
-const list=document.getElementById("productList");
-list.innerHTML="";
-if(items.length===0){
-list.innerHTML="<p>No products found. Try another search.</p>";
+let products=[
+{id:1,name:"Front brake pad set",cat:"Braking",oem:"DEMO-04465-FRONT",price:2800,seller:"Demo Auto Spares",fit:"Toyota Corolla Axio NZE141 sample",qty:3,icon:"🛑"},
+{id:2,name:"Oil filter",cat:"Filters",oem:"DEMO-04152-OIL",price:650,seller:"City Motor Parts Demo",fit:"Toyota Corolla Axio NZE141 sample",qty:8,icon:"🛢️"},
+{id:3,name:"Front stabilizer bush",cat:"Suspension",oem:"DEMO-48815-BUSH",price:900,seller:"Demo Auto Spares",fit:"Toyota Corolla Axio NZE141 sample",qty:5,icon:"⚙️"},
+{id:4,name:"Air filter",cat:"Engine",oem:"DEMO-17801-AIR",price:1100,seller:"Nairobi Parts Demo",fit:"Nissan Cube Z12 sample",qty:6,icon:"🧰"},
+{id:5,name:"Alternator",cat:"Electrical",oem:"DEMO-27060-ALT",price:8500,seller:"City Motor Parts Demo",fit:"Honda Fit GE6 sample",qty:1,icon:"🔌"},
+{id:6,name:"Engine air filter",cat:"Filters",oem:"DEMO-BMW-AIR",price:2200,seller:"Euro Parts Demo",fit:"BMW 3 Series E90 sample",qty:2,icon:"🧰"},
+{id:7,name:"Front brake disc",cat:"Braking",oem:"DEMO-VW-DISC",price:5400,seller:"Euro Parts Demo",fit:"Volkswagen Golf Mk6 sample",qty:2,icon:"🛞"},
+{id:8,name:"Engine mounting",cat:"Engine",oem:"DEMO-FORD-MOUNT",price:3900,seller:"Global Spares Demo",fit:"Ford Focus sample",qty:3,icon:"🔩"}
+];
+
+let cartItems=JSON.parse(localStorage.getItem("cpf3_cart")||"[]");
+let userItems=JSON.parse(localStorage.getItem("cpf3_products")||"[]");
+products.push(...userItems);
+
+function persist(){
+localStorage.setItem("cpf3_cart",JSON.stringify(cartItems));
+localStorage.setItem("cpf3_products",JSON.stringify(products.filter(p=>p.id>1000)));
+document.getElementById("count").textContent=cartItems.reduce((n,x)=>n+x.qty,0);
+}
+
+function identify(){
+let make=document.getElementById("make").value;
+let key=document.getElementById("chassis").value.trim().toUpperCase();
+let box=document.getElementById("vehicleBox");
+
+if(!make||!key){
+box.innerHTML='<div class="warn">Choose a manufacturer and enter a chassis/frame number or VIN.</div>';
 return;
 }
-items.forEach((p)=>{
-const index=products.indexOf(p);
-list.innerHTML+=`
-<div class="product">
-<div class="product-image">${p.icon}</div>
-<div class="product-info">
-<h3>${p.name}</h3>
-<p>Category: ${p.category}</p>
-<p>Part Number: ${p.number}</p>
-<div class="price">KSh ${p.price.toLocaleString()}</div>
-<button class="add" onclick="addToCart(${index})">ADD TO CART</button>
+
+let v=demoVehicles.find(x=>x.key===key&&x.make===make);
+
+if(!v){
+active=null;
+box.innerHTML='<div class="warn">No exact match in the sample database. This does not mean your vehicle is unsupported. A live global vehicle-data provider is required to decode real identifiers.</div>';
+renderParts();
+return;
+}
+
+active=v;
+box.innerHTML=`<div class="vehicle">
+<span class="tag">SAMPLE RECORD — NOT VERIFIED FITMENT</span>
+<h3>${v.make} ${v.model}</h3>
+<div class="muted">
+Year: ${v.year}<br>
+Engine: ${v.engine}<br>
+Frame: ${v.frame}<br>
+Sample identifier: ${v.key}
+</div>
+<div class="good">Sample vehicle loaded. Listings are examples and are not proof of compatibility.</div>
+</div>`;
+
+renderParts();
+}
+
+function matches(){
+let q=(document.getElementById("q")?.value||"").toLowerCase();
+let cat=document.getElementById("cat")?.value||"";
+
+let a=products.filter(p=>
+(!cat||p.cat===cat)&&
+(!q||[p.name,p.oem,p.seller,p.cat,p.fit].join(" ").toLowerCase().includes(q))
+);
+
+if(active){
+a=a.filter(p=>
+p.fit.toLowerCase().includes(active.make.toLowerCase())||
+p.fit.toLowerCase().includes(active.frame.toLowerCase())
+);
+}
+
+let s=document.getElementById("sort")?.value;
+if(s==="low")a.sort((x,y)=>x.price-y.price);
+if(s==="high")a.sort((x,y)=>y.price-x.price);
+
+return a;
+}
+
+function safe(x){
+return String(x).replace(/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+}
+
+function productCard(p){
+return `<div class="card">
+<div class="pic">${p.icon||"⚙️"}</div>
+<div>
+<span class="tag">${safe(p.cat)} · DEMO</span>
+<div class="name">${safe(p.name)}</div>
+<div class="seller">
+OEM/ref: ${safe(p.oem)}<br>
+Seller: ${safe(p.seller)}<br>
+Fitment: ${safe(p.fit)}<br>
+Demo stock: ${p.qty}
+</div>
+<div class="price">KSh ${Number(p.price).toLocaleString("en-KE")}</div>
+<div class="actions">
+<button class="primary" onclick="addCart(${p.id})">Add to cart</button>
+<button class="soft" onclick="details(${p.id})">Details</button>
+</div>
 </div>
 </div>`;
-});
 }
 
-function searchProducts(){
-const q=document.getElementById("searchInput").value.toLowerCase();
-displayProducts(products.filter(p=>
-p.name.toLowerCase().includes(q)||
-p.category.toLowerCase().includes(q)||
-p.number.toLowerCase().includes(q)
-));
-document.getElementById("products").scrollIntoView({behavior:"smooth"});
+function renderParts(){
+let el=document.getElementById("parts");
+if(!el)return;
+
+let a=matches();
+
+el.innerHTML=a.length
+?a.map(productCard).join("")
+:'<div class="empty">No matching demo listings. Try another search or browse the marketplace.</div>';
 }
 
-function filterCategory(category){
-displayProducts(products.filter(p=>p.category===category));
-document.getElementById("products").scrollIntoView({behavior:"smooth"});
+function renderMarket(){
+document.getElementById("market").innerHTML=products.map(productCard).join("");
 }
 
-function showAll(){
-displayProducts(products);
-document.getElementById("products").scrollIntoView({behavior:"smooth"});
+function addCart(id){
+let p=products.find(x=>x.id===id);
+if(!p)return;
+
+let c=cartItems.find(x=>x.id===id);
+if(c)c.qty++;
+else cartItems.push({id,qty:1});
+
+persist();
+alert("Added to your demo cart.");
 }
 
-function addToCart(index){
-cart.push(products[index]);
-document.getElementById("cartCount").textContent=cart.length;
-alert(products[index].name+" added to cart!");
+function details(id){
+let p=products.find(x=>x.id===id);
+
+if(p)alert(
+`${p.name}\nOEM/reference: ${p.oem}\nSeller: ${p.seller}\nFitment note: ${p.fit}\nPlease verify exact compatibility with the seller.`
+);
 }
 
-function openCart(){
-document.getElementById("cartPanel").style.display="flex";
-const area=document.getElementById("cartItems");
-area.innerHTML="";
-if(cart.length===0){
-area.innerHTML='<div class="empty">Your cart is empty.</div>';
-}else{
-cart.forEach((p,i)=>{
-area.innerHTML+=`
-<div class="cart-item">
-<span>${p.name}<br><small>KSh ${p.price.toLocaleString()}</small></span>
-<button onclick="removeItem(${i})">Remove</button>
+function renderCart(){
+let el=document.getElementById("cart");
+
+if(!cartItems.length){
+el.innerHTML='<div class="empty">Your cart is empty.</div>';
+return;
+}
+
+let total=0;
+
+el.innerHTML=cartItems.map(c=>{
+let p=products.find(x=>x.id===c.id);
+if(!p)return "";
+
+total+=p.price*c.qty;
+
+return `<div class="line">
+<div>
+<b>${safe(p.name)}</b><br>
+<span class="muted">${safe(p.seller)} · Qty ${c.qty}</span>
+</div>
+<b>KSh ${(p.price*c.qty).toLocaleString("en-KE")}</b>
 </div>`;
+}).join("")+
+`<p><b>Demo total: KSh ${total.toLocaleString("en-KE")}</b></p>
+<button class="soft" onclick="clearCart()">Clear cart</button>`;
+}
+
+function clearCart(){
+cartItems=[];
+persist();
+renderCart();
+document.getElementById("orderMsg").innerHTML="";
+}
+
+function checkout(){
+document.getElementById("orderMsg").innerHTML=
+cartItems.length
+?'<div class="good">Demo order prepared. No payment or order was sent. The live version will collect delivery/contact details and route the order to the selected seller.</div>'
+:'<div class="warn">Add a product to your cart first.</div>';
+}
+
+function updateCommissionPreview(){
+let count=Math.max(0,Math.floor(Number(document.getElementById("commissionItems").value)||0));
+let total=Math.max(0,Number(document.getElementById("commissionTotal").value)||0);
+let rate=count>=3?10:9;
+let fee=total*rate/100;
+let net=total-fee;
+let el=document.getElementById("commissionPreview");
+
+if(!el)return;
+
+if(count<1){
+el.textContent="Enter at least one item to preview the commission.";
+return;
+}
+
+el.innerHTML=`<b>${count} item${count===1?"":"s"} · Standard rate: ${rate}%</b><br>
+Product total: KSh ${total.toLocaleString("en-KE")}<br>
+Illustrative commission: KSh ${fee.toLocaleString("en-KE",{maximumFractionDigits:2})}<br>
+Seller proceeds before other costs: KSh ${net.toLocaleString("en-KE",{maximumFractionDigits:2})}`;
+}
+
+function addListing(){
+let shop=document.getElementById("shop").value.trim();
+let name=document.getElementById("part").value.trim();
+let oem=document.getElementById("oem").value.trim();
+let cat=document.getElementById("newcat").value;
+let price=Number(document.getElementById("price").value);
+let qty=Number(document.getElementById("qty").value);
+let fit=document.getElementById("fit").value.trim();
+
+if(!shop||!name||!oem||!price||!fit){
+alert("Complete shop, part, reference, price and compatibility fields.");
+return;
+}
+
+products.push({
+id:Date.now()+1000,
+name,
+cat,
+oem,
+price,
+seller:shop,
+fit,
+qty,
+icon:"🔩"
 });
-}
-const total=cart.reduce((sum,p)=>sum+p.price,0);
-document.getElementById("total").textContent="Total: KSh "+total.toLocaleString();
+
+persist();
+
+["shop","part","oem","price","qty","fit"].forEach(id=>{
+document.getElementById(id).value="";
+});
+
+alert("Demo listing saved on this device only.");
+renderMarket();
 }
 
-function removeItem(index){
-cart.splice(index,1);
-document.getElementById("cartCount").textContent=cart.length;
-openCart();
+function page(x){
+["home","market","sell","cart"].forEach(k=>{
+document.getElementById("p-"+k).classList.toggle("hidden",k!==x);
+document.getElementById("n-"+k).classList.toggle("active",k===x);
+});
+
+if(x==="market")renderMarket();
+if(x==="cart")renderCart();
+
+window.scrollTo(0,0);
 }
 
-function closeCart(){
-document.getElementById("cartPanel").style.display="none";
-}
+persist();
+renderParts();
+updateCommissionPreview();
 
-displayProducts(products);
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))
+addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 </script>
 
 </body>
