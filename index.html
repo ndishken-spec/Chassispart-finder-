@@ -295,7 +295,53 @@ h1{font-size:23px}
 .card{grid-template-columns:58px 1fr}
 .pic{height:58px}
 }
-</style>
+/* BEORVANTA PRODUCT DETAILS WINDOW */
+.modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(10,35,42,.72);
+  z-index:1000;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+}
+
+.modal-overlay.show{
+  display:flex;
+}
+
+.modal-box{
+  background:#F5F8FA;
+  width:100%;
+  max-width:430px;
+  border-radius:18px;
+  padding:22px;
+  box-shadow:0 15px 45px rgba(0,0,0,.25);
+  max-height:85vh;
+  overflow:auto;
+}
+
+.modal-box h2{
+  color:#123B4A;
+  margin:0 0 14px;
+}
+
+.modal-detail{
+  background:white;
+  border:1px solid #DCE7E9;
+  border-radius:10px;
+  padding:12px;
+  margin:9px 0;
+  font-size:14px;
+}
+
+.modal-close{
+  background:#123B4A;
+  color:white;
+  width:100%;
+  margin-top:14px;
+}</style>
 </head>
 
 <body>
